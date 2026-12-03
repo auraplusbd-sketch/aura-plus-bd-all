@@ -1,3 +1,7 @@
-// Telegram বটের তথ্য শুধু এই ফাইলে বদলাবেন
-window.TG_CONFIG={token:'9023763942:AAEz3c2_cLGAR_TcBpxEpwpX2HOMIzCbtyo',chat:'8937300677'};
-window.SHEET_CONFIG={products:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQAcmjN8LB3UPVJf8QEWJElQ8HSIC4aOEei6zz_mGlreYeNptSRoTNiXbKxn2OpWiakWMPUNE5c1Lm-/pub?gid=1936016538&single=true&output=csv'};
+// ===== শুধু এই ফাইলে বদলাবেন =====
+
+// Telegram বট: BotFather থেকে নেওয়া টোকেন ও আপনার chat id
+window.TG_CONFIG={token:'এখানে_নতুন_বট_টোকেন',chat:'আপনার_chat_id'};
+
+// Google Sheet-এর CSV লিংক (File → Share → Publish to web → CSV)
+window.SHEET_CONFIG={products:'এখানে_Sheet-এর_CSV_লিংক'};

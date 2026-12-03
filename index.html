@@ -374,7 +374,7 @@ function openReview(){
   };
   $('ov').classList.add('show');
 }
-const SHEET_URL=(window.SHEET_CONFIG&&window.SHEET_CONFIG.products)||'https://docs.google.com/spreadsheets/d/e/2PACX-1vQAcmjN8LB3UPVJf8QEWJElQ8HSIC4aOEei6zz_mGlreYeNptSRoTNiXbKxn2OpWiakWMPUNE5c1Lm-/pub?gid=1936016538&single=true&output=csv';
+const SHEET_URL=(window.SHEET_CONFIG&&window.SHEET_CONFIG.products)||'';
 const PAL=[['#111827','#1f2937','#fbbf24'],['#3b0a14','#111','#f43f5e'],['#0f172a','#475569','#a78bfa'],['#1c1917','#44403c','#fcd34d'],['#111','#222','#22d3ee']];
 function parseCSV(t){const rows=[];let r=[],f='',q=false;t=t.replace(/^\uFEFF/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f!==''||r.length){r.push(f);rows.push(r)}return rows}
 function drv(u){const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=view&)?id=)([\w-]+)/);return m?'https://lh3.googleusercontent.com/d/'+m[1]+'=w1000':u}
