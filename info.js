@@ -5,7 +5,7 @@ window.SITE_INFO={
   facebook:'https://www.facebook.com/profile.php?id=61595815719706',
   tiktok:'https://www.tiktok.com/@auraplusbd',
   whatsapp:'01621286102',
-  phones:['01999021596','01966167131'],
+  phones:['01999021596','01966167137'],
   bkash:'01306630405',
   nagad:'01621286102',
   coupons:{
