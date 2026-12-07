@@ -121,6 +121,44 @@ footer{background:#0b0b0b;color:#d6c27a;border-top:1px solid #4a3a0a}footer smal
 .rev small{color:var(--mu)}.pend{opacity:.85}
 #hq{width:100%;padding:12px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:15px;margin-bottom:10px}#hq:focus{outline:2px solid var(--p)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}.chip{flex:none;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 14px;font-size:13px;cursor:pointer}.chip.on{background:#111;color:#facc15;border-color:#111}#hm{text-align:center}
+
+.gs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;gap:10px;padding-right:12px}
+.gs::-webkit-scrollbar{display:none}
+.gs .gc{flex:0 0 150px;min-width:0}
+.swh{font-size:12px;color:var(--mu);margin-top:4px}
+/* ===== মোবাইল ফিক্স: পেজ ডানে বেরিয়ে যাওয়া বন্ধ + ডিজাইন বড় ===== */
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+.wrap,.hero,.hero>div,.box,#home{min-width:0;max-width:100%}
+.hero>div{min-width:0}
+.gs{max-width:100%}
+.main img,.bn,.thumbs img{max-width:100%}
+@media(max-width:767px){
+  header{padding:10px 12px;width:100%}
+  .lg{width:50px;height:50px}
+  header .logo{font-size:18px;gap:10px;min-width:0}
+  .gold{font-size:16px;padding:11px 18px}
+  .wrap{padding:8px;width:100%}
+  .bn{width:100%;height:auto;margin-bottom:10px;border-radius:12px}
+  .crumb{font-size:13.5px;margin-bottom:8px}
+  .hero{padding:8px;gap:14px;border-radius:12px}
+  .main{width:100%;border-radius:10px}
+  .tag{font-size:14px;padding:4px 11px}
+  .ctr{font-size:13px}
+  .thumbs{gap:8px}
+  .thumbs img{width:calc((100% - 24px)/4);height:auto;aspect-ratio:1}
+  .bk{font-size:14px;padding:9px 12px}
+  h1{font-size:23px}
+  .rate{font-size:14.5px}
+  .now{font-size:34px}.old{font-size:16px}.save{font-size:13.5px}
+  .qo{font-size:15px;padding:12px 14px}
+  .timer{font-size:14.5px}.stock{font-size:14.5px}
+  .btn{padding:14px 8px;font-size:16px}
+  .bdg h4{font-size:13px}.bdg p{font-size:11.5px}
+  .box{padding:14px}.feat li{font-size:15px}.rev,details{font-size:15px}
+  .bar{padding-left:14px;padding-right:14px}
+  .bar .btn{padding:12px 18px;font-size:15px}
+  .rad,.rad3{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -155,7 +193,7 @@ footer{background:#0b0b0b;color:#d6c27a;border-top:1px solid #4a3a0a}footer smal
       <h1>স্মার্ট মোশন সেন্সর এলইডি লাইট (Aura Smart LED)</h1>
       <div class="rate" id="rt"></div>
       <div class="price"><span class="now" id="pn">750 টাকা</span><span class="old">1,150 টাকা</span><span class="save">সাশ্রয় 400 টাকা</span></div>
-      <div class="qo"><b>🎁 ফ্রি গিফট অফার:</b> 2টি কিনলে <b>300-500 টাকার পণ্য ফ্রি</b> · 2টির বেশি কিনলে <b>300-800 টাকার পণ্য ফ্রি</b> — নিচ থেকে যেকোনো একটি বেছে নিন<div id="qm"></div><div id="gs" class="gs"></div></div>
+      <div class="qo"><b>🎁 ফ্রি গিফট অফার:</b> 2টি কিনলে <b>300-500 টাকার পণ্য ফ্রি</b> · 2টির বেশি কিনলে <b>300-800 টাকার পণ্য ফ্রি</b> — অর্ডারের সময় বেছে নিন<div id="qm"></div></div>
       <div class="timer">অফার শেষ হতে: <b id="t">00:00:00</b></div>
       <div class="stock">● স্টকে আছে — দ্রুত অর্ডার করুন</div>
       <div class="lbl">রঙ</div>
@@ -241,7 +279,7 @@ document.querySelectorAll('#cols .opt').forEach(b=>b.onclick=()=>{document.query
 function qpct(n){return 0}
 let gift=null;
 const hasG=()=>Object.keys(PR).some(k=>PR[k].fr&&!PR[k].out);
-const gl=n=>Object.keys(PR).filter(k=>PR[k].fr&&!PR[k].out&&((PR[k].fr===2&&n>=2)||(PR[k].fr===3&&n>2)));
+const gl=n=>Object.keys(PR).filter(k=>PR[k].fr&&!PR[k].out&&((PR[k].fr===2&&n>=2)||(PR[k].fr===3&&n>2))).sort((a,b)=>PR[a].fr-PR[b].fr);
 function setGift(k){gift=k}
 function gcards(ids){return ids.map(k=>{const r=PR[k];return `<div class="gc"><img loading="lazy" alt="${r.n}" src="${mk(r)[0]}"><div class="gt">${r.n}</div><div class="gw"><s>${tk(r.p)}</s> <b>ফ্রি</b></div><div class="gg">${r.fr===3?'2টির বেশি কিনলে':'2টি কিনলে'}</div><button class="gb${gift===k?' on':''}" data-g="${k}">${gift===k?'✓ নেওয়া হয়েছে':'ফ্রি নিন'}</button></div>`}).join('')}
 function pgifts(){const el=$('gs');if(!el)return;const ids=Object.keys(PR).filter(k=>PR[k].fr&&!PR[k].out).sort((a,b)=>PR[a].fr-PR[b].fr);el.parentNode.style.display=ids.length?'':'none';el.innerHTML=gcards(ids);el.querySelectorAll('.gb').forEach(b=>b.onclick=()=>{const k=b.dataset.g,need=PR[k].fr===3?3:2;if(gift===k){setGift(null);toast('ফ্রি পণ্য বাদ দেওয়া হয়েছে')}else{setGift(k);if(qty<need){qty=need;$('qv').textContent=bn(qty);toast(need+'টি নিলে এই ফ্রি পণ্য পাবেন — সংখ্যা '+bn(need)+' করা হয়েছে')}else toast('ফ্রি পণ্য বেছে নেওয়া হয়েছে ✓')}upd();waLink()})}
@@ -272,7 +310,7 @@ function openCart(){
     <div class="f"><label>মোবাইল নম্বর</label><input id="fp" value="${v.p}" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel"><div class="err" id="ep"></div></div>
     <div class="f"><label>সম্পূর্ণ ঠিকানা</label><textarea id="fa" rows="2">${v.a}</textarea><div class="err" id="ea"></div></div>
     <div class="f"><label>কিছু বলার থাকলে লিখুন (ঐচ্ছিক)</label><textarea id="fm" rows="2" placeholder="যেমন: লাল কালার, ডেলিভারির সময়, বিশেষ অনুরোধ...">${v.m||''}</textarea></div>
-    ${!hasG()?`<div class="qn">ডেলিভারি চার্জ অগ্রিম (bKash/Nagad) দিলে 5% ছাড়। ডিসকাউন্ট কোড দিলে কোডের ছাড়।</div>`:n<2?`<div class="qn">🎁 আরও ${bn(2-n)}টি নিলে ফ্রি পণ্য বেছে নিতে পারবেন</div>`:gl(n).length?`<div class="qn"><b>🎁 ফ্রি পণ্য বেছে নিন (যেকোনো একটি)</b><div class="gs">${gcards(gl(n))}</div></div>`:''}<div class="f"><label>ডেলিভারি এরিয়া *</label><div class="rad"><label><input type="radio" name="ar" value="70" ${dv===70?'checked':''}>ঢাকার মধ্যে – 70 টাকা</label><label><input type="radio" name="ar" value="120" ${dv===120?'checked':''}>ঢাকার বাইরে – 120 টাকা</label></div></div>
+    ${!hasG()?`<div class="qn">ডেলিভারি চার্জ অগ্রিম (bKash/Nagad) দিলে 5% ছাড়। ডিসকাউন্ট কোড দিলে কোডের ছাড়।</div>`:n<2?`<div class="qn">🎁 আরও ${bn(2-n)}টি নিলে ফ্রি পণ্য বেছে নিতে পারবেন</div>`:gl(n).length?`<div class="qn"><b>🎁 ফ্রি পণ্য বেছে নিন (যেকোনো একটি)</b>${gl(n).length>2?'<div class="swh">← ডান দিকে টেনে আরও পণ্য দেখুন →</div>':''}<div class="gs">${gcards(gl(n))}</div></div>`:''}<div class="f"><label>ডেলিভারি এরিয়া *</label><div class="rad"><label><input type="radio" name="ar" value="70" ${dv===70?'checked':''}>ঢাকার মধ্যে – 70 টাকা</label><label><input type="radio" name="ar" value="120" ${dv===120?'checked':''}>ঢাকার বাইরে – 120 টাকা</label></div></div>
     <div class="f"><label>পেমেন্ট মেথড *</label><div class="rad rad3"><label><input type="radio" name="pm" value="cod" ${pay==='cod'?'checked':''}>💵 Cash on Delivery</label><label><input type="radio" name="pm" value="bkash" ${pay==='bkash'?'checked':''}>bKash</label><label><input type="radio" name="pm" value="nagad" ${pay==='nagad'?'checked':''}>Nagad</label></div></div>
     ${adv?`<div class="pbox"><small>${pay==='bkash'?'bKash':'Nagad'} Number:</small><div class="pn">${PAY[pay]}</div><small>এই নাম্বারে ডেলিভারি চার্জ <b>${tk(dv)}</b> অগ্রিম Send Money করে নিচে Transaction ID দিন।</small><div class="f" style="margin:10px 0 0"><label>Transaction ID *</label><input id="tx" value="${tx}" placeholder="যেমন: 8N7A6D5F4G"><div class="err" id="etx"></div></div></div>`:''}<div class="f"><label>ডিসকাউন্ট কোড</label><div style="display:flex;gap:6px"><input id="cpi" value="${cpc}" placeholder="কোড লিখুন" style="text-transform:uppercase"><button class="btn b2" id="ap" style="padding:0 14px">প্রয়োগ</button></div><div class="err" style="color:var(--ok)">${cp?`কোড প্রয়োগ হয়েছে: ${bn(cp)}% ছাড়`:''}</div></div>
     <div class="sum"><div><span>পণ্যের মূল্য</span><span>${tk(sub)}</span></div>${d1?`<div><span>পরিমাণ ছাড় (${qp}%)</span><span>−${tk(d1)}</span></div>`:''}${d2?`<div><span>অগ্রিম ছাড় (${ap}%)</span><span>−${tk(d2)}</span></div>`:''}${d3?`<div><span>কোড ছাড় (${cp}%)</span><span>−${tk(d3)}</span></div>`:''}${gift?`<div><span>🎁 ফ্রি পণ্য: ${PR[gift].n}</span><span>ফ্রি</span></div>`:''}<div><span>ডেলিভারি চার্জ</span><span>${tk(dv)}</span></div><div class="g"><span>সর্বমোট</span><span>${tk(total)}</span></div>${adv?`<div style="margin-top:6px"><span>অগ্রিম পরিশোধ (ডেলিভারি চার্জ)</span><span>−${tk(dv)}</span></div><div><b>ডেলিভারিতে দিতে হবে</b><b>${tk(total-dv)}</b></div>`:''}</div>
@@ -399,7 +437,7 @@ function parseProducts(t){
     const o=Math.max(num(g('old_price')),p),imgs=g('images').split(/[|,\s]+/).map(x=>drv(x.trim())).filter(u=>/^https?:\/\//.test(u)||/\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(u));
     const cols=g('colors').split(/[|,]/).map(x=>clean(x)).filter(Boolean),pc=PAL[n++%PAL.length];
     const f=g('features').split(/[|\n]/).map(x=>x.trim().replace(/^[*•\-⭐✔✅]+\s*/,'').replace(/^\d+\.\s*/,'')).filter(Boolean).map(x=>{const k=x.indexOf(':');return k>0&&k<=40?[esc(x.slice(0,k).trim()),esc(x.slice(k+1).trim())]:['',esc(x)]});
-    out[id]={fr:(()=>{const v=g('free')||g('ফ্রি');return /3/.test(v)?3:/2/.test(v)?2:0})(),rv:parseRV(rvIdx<0?'':(r[rvIdx]||'')),cat:clean(g('category')||g('catagory')||g('ক্যাটাগরি')),n:name,k:name,t:clean(g('title'))||name,p,o,c:pc,cols:cols.length?cols:['স্ট্যান্ডার্ড'],l:[name.slice(0,16),'','',''],im:imgs.length?imgs:undefined,
+    out[id]={fr:(()=>{const v=g('free')||g('ফ্রি');return /[3৩]|\+/.test(v)?3:/[2২]/.test(v)?2:0})(),rv:parseRV(rvIdx<0?'':(r[rvIdx]||'')),cat:clean(g('category')||g('catagory')||g('ক্যাটাগরি')),n:name,k:name,t:clean(g('title'))||name,p,o,c:pc,cols:cols.length?cols:['স্ট্যান্ডার্ড'],l:[name.slice(0,16),'','',''],im:imgs.length?imgs:undefined,
       d:g('description').split(/[|\n]/).map(x=>x.trim()).filter(Boolean).map(esc).join('<br>'),f,wh:whHTML(g('why')),out:/^(no|না|0|false)$/i.test(g('stock'))};
   });
   return out}
