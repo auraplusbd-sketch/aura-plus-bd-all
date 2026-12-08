@@ -160,6 +160,7 @@ html{-webkit-text-size-adjust:100%;overflow-x:hidden}
   .rad,.rad3{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
 }
 .hgl{font-size:14px;font-weight:700;color:var(--ink);margin:12px 0 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.hgl span{font-size:12px;font-weight:600;color:var(--p);background:#fff;border:1px solid var(--bd);border-radius:20px;padding:1px 8px}.hsw{position:relative}.hsw .gc{cursor:pointer}.hsw .gc:active{transform:scale(.98)}.hsw .sa{display:none;position:absolute;top:38%;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:20px;line-height:1;cursor:pointer;z-index:2}.hsw .sa.l{left:-6px}.hsw .sa.r{right:-6px}@media(min-width:768px){.hsw .sa{display:block}}.hsw .gc .gb{pointer-events:none}.gp{font-size:13px;padding:2px 8px 0;color:var(--ink);font-weight:700}.gp s{color:var(--mu);font-weight:500;font-size:12px}
+.hsw .gs{gap:8px;padding:4px 2px 2px}.hsw .gm{flex:0 0 84px;width:84px;height:84px;scroll-snap-align:start;border-radius:10px;overflow:hidden;border:1px solid var(--bd);background:var(--card)}.hsw .gm img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}.hsw .sa{top:50%!important;transform:translateY(-50%);width:28px;height:28px;font-size:18px}.hgl{font-size:13.5px}
 </style>
 </head>
 <body>
@@ -501,13 +502,12 @@ function loadFail(){
 }
 const HQ={q:'',cat:'',n:20};
 
-function hgCards(ids,lbl){return ids.map(k=>{const r=PR[k];return `<div class="gc" data-k="${esc(k)}" role="link" tabindex="0"><img loading="lazy" decoding="async" alt="${esc(r.n)}" src="${mk(r)[0]}"><div class="gt">${esc(r.n)}</div><div class="gp">দাম: ${tk(r.p)}${r.o>r.p?` <s>${tk(r.o)}</s>`:''}</div><div class="gw">ফ্রি পাবেন: <b>০ টাকা</b></div><div class="gg">${lbl}</div><button class="gb" tabindex="-1">বিস্তারিত দেখুন</button></div>`}).join('')}
+function hgCards(ids,lbl){return ids.map(k=>{const r=PR[k];return `<div class="gm"><img loading="lazy" decoding="async" alt="${esc(r.n)}" src="${mk(r)[0]}"></div>`}).join('')}
 function hgSec(ids,title,range,lbl,sid){if(!ids.length)return '';return `<div class="hgl">${title}<span>${range}</span></div><div class="hsw"><button class="sa l" aria-label="আগের" data-s="${sid}" data-d="-1">‹</button><div class="gs" id="${sid}">${hgCards(ids,lbl)}</div><button class="sa r" aria-label="পরের" data-s="${sid}" data-d="1">›</button></div>`}
 function homeGifts(){const el=$('hgs');if(!el)return;
   const ok=k=>PR[k].fr&&!PR[k].out,a=Object.keys(PR).filter(k=>ok(k)&&PR[k].fr===2),b=Object.keys(PR).filter(k=>ok(k)&&PR[k].fr===3);
   el.innerHTML=hgSec(a,'🎁 ২টি কিনলে ফ্রি পণ্য','300-500 টাকার','২টি কিনলে ফ্রি','gs2')+hgSec(b,'🎁 ২টির বেশি কিনলে ফ্রি পণ্য','300-800 টাকার','২টির বেশি কিনলে ফ্রি','gs3');
-  el.querySelectorAll('.gc').forEach(c=>{const go=()=>{location.hash=c.dataset.k};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go()}});
-  el.querySelectorAll('.sa').forEach(b=>b.onclick=()=>{const g=$(b.dataset.s);g.scrollBy({left:+b.dataset.d*320,behavior:'smooth'})})}
+  el.querySelectorAll('.sa').forEach(b=>b.onclick=()=>{const g=$(b.dataset.s);g.scrollBy({left:+b.dataset.d*200,behavior:'smooth'})})}
 function renderHome(){
   try{homeGifts()}catch(e){}
   if(!$('hq')){$('hf').innerHTML='<input id="hq" type="search" placeholder="🔍 পণ্য খুঁজুন..." autocomplete="off"><div id="hc" class="chips"></div>';let tm;$('hq').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{HQ.q=e.target.value.trim().toLowerCase();HQ.n=20;renderHome()},180)}}
