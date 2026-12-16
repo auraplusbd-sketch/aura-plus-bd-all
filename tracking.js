@@ -5,8 +5,8 @@
 
 var TRACK = {
   TIKTOK_PIXEL_ID: 'DCGVVOBC77U3TBBALLQ0',
-  META_PIXEL_ID: '',      // Meta Pixel ID বসান (না থাকলে ফাঁকা রাখুন)
-  GA_ID: '',              // Google Analytics ID, যেমন G-XXXXXXXXXX (না থাকলে ফাঁকা)
+  META_PIXEL_ID: '1691332799316692',      // Meta Pixel ID বসান (না থাকলে ফাঁকা রাখুন)
+  GA_ID: 'G-CKDBSJN3NS',              // Google Analytics ID, যেমন G-XXXXXXXXXX (না থাকলে ফাঁকা)
   CURRENCY: 'BDT',
   ORDER_EVENT: 'CompletePayment' // চাইলে 'PlaceAnOrder' করুন
 };
