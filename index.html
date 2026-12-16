@@ -166,6 +166,7 @@ html{-webkit-text-size-adjust:100%;overflow-x:hidden}
 .hsw .gm{flex:0 0 100px;width:100px;height:auto;border:0;background:none;overflow:visible}.hsw .gm img{width:100px;height:100px;border-radius:10px;border:1px solid var(--bd)}.hsw .gm b{display:block;text-align:center;color:var(--p);font-size:12.5px;font-weight:700;margin-top:4px;white-space:nowrap}.qs{display:inline-flex;align-items:center;gap:8px;margin-top:4px}.ci .qb{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--p);background:var(--card);color:var(--p);font-size:18px;line-height:1;font-weight:700;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.qv{color:var(--p);font-size:17px;min-width:22px;text-align:center}
 .rl{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:100%}#relw{min-width:0;max-width:100%;overflow:hidden}.rw{max-width:100%}.rw{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rw::-webkit-scrollbar{display:none}.rt{display:flex;gap:12px;width:max-content}.rt .card{flex:0 0 150px;width:150px}
 .thumbs{flex-wrap:wrap}.thumbs .vt{position:relative;display:block;width:58px;height:58px;cursor:pointer;flex:none}.thumbs .vt img{width:100%;height:100%;aspect-ratio:auto}.thumbs .vt i{position:absolute;inset:0;margin:auto;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.68);color:#fff;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center;padding-left:2px;pointer-events:none}.thumbs .vt.on img{border-color:var(--p)}#mv{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#000}@media(max-width:767px){.thumbs .vt{width:calc((100% - 24px)/4);height:auto;aspect-ratio:1}}</style>
+<script src="tracking.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -567,5 +568,17 @@ addEventListener('hashchange',()=>{const w=document.querySelector('.wrap');w.sty
 boot();
 function headOrder(){cart.length?openCart():buyNow()}
 </script>
+<style>
+.fab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;z-index:56}
+body.home .fab{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.fab a{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent}
+.fab svg{width:30px;height:30px;fill:#fff}
+.fab .fm{background:#0084ff}.fab .fw{background:#25d366}
+</style>
+<div class="fab" id="fab">
+<a class="fm" id="fms" href="https://www.facebook.com/profile.php?id=61595815719706" target="_blank" rel="noopener" aria-label="Messenger"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.2 2 11.4c0 2.9 1.4 5.5 3.6 7.2V22l3.3-1.8c.9.2 1.8.4 2.8.4 5.5 0 10-4.2 10-9.4S17.5 2 12 2z"/><path d="M6 14l4-4.5 2.5 2.2L17.5 9l-4 4.5-2.5-2.2z" fill="#0084ff"/></svg></a>
+<a class="fw" id="fwa" href="https://wa.me/8801621286102" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path d="M8.5 7.5c-.3 0-.7.2-.9.6-.4.7-.4 1.7.4 3 1 1.7 2.6 3.2 4.4 3.9 1.1.4 1.9.2 2.4-.3.3-.3.4-.7.2-.9l-1.3-.9c-.2-.1-.5-.1-.7.1l-.5.5c-1-.4-2-1.4-2.4-2.4l.5-.5c.2-.2.2-.5.1-.7L9.3 7.8c-.2-.2-.5-.3-.8-.3z" fill="#25d366"/></svg></a>
+</div>
+<script>try{if(typeof WA!=='undefined'&&WA)document.getElementById('fwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('আসসালামু আলাইকুম, আমি একটি পণ্য সম্পর্কে জানতে চাই।')}catch(e){}</script>
 </body>
 </html>
