@@ -500,13 +500,15 @@ function parseProducts(t){
     const g=k=>{const i=h.indexOf(k);return i<0?'':(r[i]||'').trim()};
     const id=g('id').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,''),name=clean(g('name')),p=num(g('price'));
     if(!id||!name||!p||out[id])return;
+    const sv=g('show');if(/^(no|না|false)$/i.test(sv))return;const sn=parseFloat(nEn(sv));
     const o=Math.max(num(g('old_price')),p),tok=x=>x.split(/[|,\s]+/).map(z=>z.trim()).filter(Boolean).map(z=>{const v=ytId(z);if(v)return 'yt:'+v;const u=drv(z);return /^https?:\/\//.test(u)||/\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(u)?u:null}).filter(Boolean),gl0=tok(g('images')),vx=tok(g('video')||g('videos')||g('youtube')||g('ভিডিও')).filter(t=>t.startsWith('yt:')&&!gl0.includes(t)),gal=gl0.concat(vx),imgs=gal.filter(t=>!t.startsWith('yt:'));
     const cols=g('colors').split(/[|,]/).map(x=>clean(x)).filter(Boolean),pc=PAL[n++%PAL.length];
     const f=g('features').split(/[|\n]/).map(x=>x.trim().replace(/^[*•\-⭐✔✅]+\s*/,'').replace(/^\d+\.\s*/,'')).filter(Boolean).map(x=>{const k=x.indexOf(':');return k>0&&k<=40?[esc(x.slice(0,k).trim()),esc(x.slice(k+1).trim())]:['',esc(x)]});
     out[id]={fr:(()=>{const v=g('free')||g('ফ্রি');return /[3৩]|\+/.test(v)?3:/[2২]/.test(v)?2:0})(),rv:parseRV(rvIdx<0?'':(r[rvIdx]||'')),cat:clean(g('category')||g('catagory')||g('ক্যাটাগরি')),n:name,k:name,tg:clean(g('tag')||g('tags')||g('ট্যাগ')||g('keywords')),t:clean(g('title'))||name,p,o,c:pc,cols:cols.length?cols:['স্ট্যান্ডার্ড'],l:[name.slice(0,16),'','',''],im:imgs.length?imgs:undefined,gal:gal.some(t=>t.startsWith('yt:'))?gal:undefined,
-      d:g('description').split(/[|\n]/).map(x=>x.trim()).filter(Boolean).map(esc).join('<br>'),f,wh:whHTML(g('why')),out:/^(no|না|0|false)$/i.test(g('stock'))};
+      so:isNaN(sn)?1e9:sn,ri:Object.keys(out).length,d:g('description').split(/[|\n]/).map(x=>x.trim()).filter(Boolean).map(esc).join('<br>'),f,wh:whHTML(g('why')),out:/^(no|না|0|false)$/i.test(g('stock'))};
   });
-  return out}
+  const res={};Object.keys(out).sort((x,y)=>out[x].so-out[y].so||out[x].ri-out[y].ri).forEach(k=>res[k]=out[k]);
+  return res}
 const PH=art('#111','#222','AURA PLUS BD','#fbbf24');
 addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&!t.dataset.f){t.dataset.f=1;t.src=PH}},true);
 async function boot(){
@@ -569,7 +571,7 @@ boot();
 function headOrder(){cart.length?openCart():buyNow()}
 </script>
 <style>
-.fab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;z-index:56}
+.fab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:row;gap:10px;z-index:56}
 body.home .fab{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .fab a{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent}
 .fab svg{width:30px;height:30px;fill:#fff}
