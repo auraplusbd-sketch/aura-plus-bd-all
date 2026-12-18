@@ -24,7 +24,7 @@ function parseCSV(t) {
 const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|embed\/|live\/|v\/))([\w-]{11})/); return m ? m[1] : null; };
 const drv = u => { const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=view&)?id=)([\w-]+)/); return m ? 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1000' : u; };
 
-function findProduct(csv, id) {
+function findProduct(csv, id, origin) {
   const rows = parseCSV(csv); if (rows.length < 2) return null;
   const h = rows[0].map(x => x.trim().toLowerCase());
   for (const r of rows.slice(1)) {
@@ -34,7 +34,9 @@ function findProduct(csv, id) {
     const name = clean(g('name')), p = num(g('price'));
     if (!name || !p || /^(no|না|false)$/i.test(g('show'))) return null;
     const imgs = g('images').split(/[|,\s]+/).map(z => z.trim()).filter(Boolean)
-      .map(z => { const v = ytId(z); return v ? 'https://i.ytimg.com/vi/' + v + '/hqdefault.jpg' : drv(z); })
+      .map(z => { const v = ytId(z); if (v) return 'https://i.ytimg.com/vi/' + v + '/hqdefault.jpg'; const u = drv(z);
+        if (/^https?:\/\//.test(u)) return u;
+        return /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(u) ? origin + (u[0] === '/' ? '' : '/') + u : ''; })
       .filter(u => /^https:\/\//.test(u) && !/["'<>`]/.test(u));
     const lines = (x, sp) => x.split(sp).map(z => z.trim()).filter(Boolean);
     return {
@@ -71,7 +73,7 @@ module.exports = async (req, res) => {
       const cfg = await get(origin + '/config.js');
       const m = cfg.match(/products\s*:\s*["'`]([^"'`]+)["'`]/); url = m ? m[1] : '';
     }
-    if (url) product = findProduct(await get(url), id);
+    if (url) product = findProduct(await get(url), id, origin);
   } catch (e) { /* fall through to plain page */ }
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -120,4 +122,3 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
   res.status(200).send(html);
 };
-
