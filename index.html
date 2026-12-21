@@ -111,7 +111,8 @@ header .logo{color:#facc15;display:flex;align-items:center;gap:12px;font-size:cl
 .gold .cnt{background:#111;color:#facc15}
 .bn{width:100%;margin:0 auto 12px;display:block;border-radius:12px;border:1px solid #3a2f0b}
 header .logo{font-size:clamp(24px,7vw,40px);font-weight:800;white-space:nowrap;gap:10px}header{padding-left:10px;padding-right:10px}.gold{white-space:nowrap;padding:8px 14px;font-size:14px}
-body.home .crumb,body.home .hero,body.home .box,body.home #relw,body.home .bar,body.home .gold{display:none}body:not(.home) #home{display:none}
+body.home .crumb,body.home .hero,body.home .box,body.home #relw,body.home .bar{display:none}
+body.home.nocart .gold{display:none}body:not(.home) #home{display:none}
 .qo{border:2px dashed #eab308;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px;line-height:1.7}.qo b{color:var(--p)}#qm{font-size:13px;color:var(--ok);font-weight:700}.gs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 4px;margin-top:8px}.gc{flex:0 0 138px;scroll-snap-align:start;background:var(--card);border:1px solid var(--bd);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}.gc img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.gt{font-size:12.5px;font-weight:600;padding:6px 8px 0;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gw{font-size:12px;padding:2px 8px 0;color:var(--mu)}.gw b{color:var(--ok)}.gg{font-size:11px;padding:0 8px;color:var(--p)}.gb{margin:6px 8px 8px;border:0;border-radius:7px;background:var(--p);color:#fff;padding:7px;font-size:13px;font-weight:700;cursor:pointer}.gb.on{background:var(--ok)}
 .b1{background:linear-gradient(135deg,#ffd84a,#f5b800);color:#111}
 footer{background:#0b0b0b;color:#d6c27a;border-top:1px solid #4a3a0a}footer small{color:#9a8a4a}footer .logo{color:#facc15;font-size:20px}
@@ -274,6 +275,8 @@ function art(bg,fg,label,glow){const s=`<svg xmlns="http://www.w3.org/2000/svg" 
 let imgs=[art('#111827','#1f2937','Aura Smart LED','#fbbf24'),art('#7f1d1d','#111','Motion Sensor','#fde68a'),art('#0f172a','#334155','Magnetic Mount','#e0f2fe'),art('#1e1b4b','#312e81','Type-C Charging','#a78bfa')];
 let qty=1,col='ওয়ার্ম হোয়াইট',cart=[],cur=0,P={name:'Aura Smart LED'};
 try{cart=JSON.parse(localStorage.getItem('aura_cart')||'[]')}catch(e){}
+function cartUI(){const n=cart.reduce((a,c)=>a+c.q,0);document.body.classList.toggle('nocart',n<1);const c=$('cc');if(c)c.textContent=bn(n)}
+cartUI();
 function setImg(i){cur=i;const s=imgs[i]||'',v=s.startsWith('yt:');let f=$('mv');
   if(v){if(!f){f=document.createElement('iframe');f.id='mv';f.title='পণ্যের ভিডিও';f.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';document.querySelector('.main').append(f)}
     f.src='https://www.youtube-nocookie.com/embed/'+s.slice(3)+'?rel=0&playsinline=1&modestbranding=1';$('mi').style.visibility='hidden'}
@@ -317,7 +320,7 @@ function relTick(ts){const dt=RL.last?Math.min(ts-RL.last,50):16;RL.last=ts;
     r.x+=r.dir*dt*0.035;if(r.x>=r.max){r.x=r.max;r.dir=-1;r.wait=1500}else if(r.x<=0){r.x=0;r.dir=1;r.wait=1500}r.w.scrollLeft=r.x});
   RL.raf=requestAnimationFrame(relTick)}
 function syncCart(){let ch=false;cart.forEach(c=>{const k=PK().find(k=>c.n===PR[k].n||c.n.startsWith(PR[k].n+' ('));if(k&&PR[k].p!==c.p){c.p=PR[k].p;ch=true}});if(ch)save()}
-function save(){try{localStorage.setItem('aura_cart',JSON.stringify(cart))}catch(e){}$('cc').textContent=bn(cart.reduce((a,c)=>a+c.q,0))}
+function save(){try{localStorage.setItem('aura_cart',JSON.stringify(cart))}catch(e){}cartUI()}
 function cim(c){if(c.im)return c.im;try{const k=PK().find(k=>c.n===PR[k].n||c.n.startsWith(PR[k].n+" ("));if(k)return mk(PR[k])[0]}catch(e){}return PH}
 function cimg(){try{const x=PR[P.id];return x?mk(x)[0]:($("mi")&&$("mi").src)||""}catch(e){return""}}
 function add(n,p,k,im){const f=cart.find(c=>c.n===n);if(f){f.q+=k;if(!f.im&&im)f.im=im}else cart.push({n,p,q:k,im:im||""});save()}
@@ -554,7 +557,7 @@ function renderHome(){
   if($('prs2'))$('prs2').onclick=()=>$('prs').click();
   const g=$('hg');g.innerHTML='';
   list.slice(0,HQ.n).forEach(k=>{const x=PR[k],d=document.createElement('div');d.className='card';d.style.cursor='pointer';
-    d.innerHTML=`<img loading="lazy" decoding="async" alt="${x.n}" src="${mk(x)[0]}"><div class="cb"><div><div class="ct">${x.n}</div><div class="cp">${tk(x.p)}${x.o>x.p?` <s>${tk(x.o)}</s>`:''}</div></div><div class="cbtn"><button type="button" class="sm ca"${x.out?' disabled':''}>${x.out?'স্টক শেষ':'কার্টে যোগ করুন'}</button><button type="button" class="sm cd">বিস্তারিত দেখুন</button></div></div>`;
+    d.innerHTML=`<img loading="lazy" decoding="async" alt="${x.n}" src="${mk(x)[0]}"><div class="cb"><div><div class="ct">${x.n}</div><div class="cp">${tk(x.p)}${x.o>x.p?` <s>${tk(x.o)}</s>`:''}</div></div><div class="cbtn"><button type="button" class="sm cd">বিস্তারিত দেখুন</button><button type="button" class="sm ca"${x.out?' disabled':''}>${x.out?'স্টক শেষ':'কার্টে যোগ করুন'}</button></div></div>`;
     d.onclick=()=>{location.hash=k};d.querySelector('.ca').onclick=e=>{e.stopPropagation();cardAdd(k)};d.querySelector('.cd').onclick=e=>{e.stopPropagation();location.hash=k};g.append(d)});
   $('hm').innerHTML=list.length>HQ.n?`<button class="btn b2" id="ml" style="margin:14px auto 0;padding:12px 26px">আরও দেখুন (${list.length-HQ.n}টি বাকি)</button>`:(list.length?'':'<p class="mu" style="text-align:center;margin-top:14px">'+(SHEET_URL?'কোনো পণ্য পাওয়া যায়নি।':'গুগল শিট কানেক্ট করলে এখানে পণ্য দেখা যাবে।')+'</p>');
   if($('ml'))$('ml').onclick=()=>{HQ.n+=20;renderHome()};
