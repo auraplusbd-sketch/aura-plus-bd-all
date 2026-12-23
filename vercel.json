@@ -1,5 +1,8 @@
 {
   "rewrites": [
-    { "source": "/p/:id", "destination": "/api/p?id=:id" }
+    { "source": "/p/:id", "destination": "/api/p?id=:id" },
+    { "source": "/sitemap.xml", "destination": "/api/seo?f=sitemap" },
+    { "source": "/robots.txt", "destination": "/api/seo?f=robots" },
+    { "source": "/llms.txt", "destination": "/api/seo?f=llms" }
   ]
 }
