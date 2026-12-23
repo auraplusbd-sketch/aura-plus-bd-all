@@ -105,6 +105,7 @@ module.exports = async (req, res) => {
 
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(x.name + ' - ' + SITE)}</title>`)
     .replace(/<meta property="og:title"[^>]*>/, '').replace(/<meta property="og:type"[^>]*>/, '')
+    .replace(/<meta name="description"[^>]*>/, '').replace(/<meta property="og:description"[^>]*>/, '')
     .replace('</head>', metas + '\n</head>')
     .replace('<div class="crumb">হোম</div>', `<div class="crumb"><a href="/" style="color:var(--p);text-decoration:none">← হোম</a> / ${esc(x.name)}</div>`)
     .replace('<span class="tag"></span>', `<span class="tag">${esc(disc)}</span>`)
