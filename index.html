@@ -52,6 +52,7 @@ h1{font-size:21px;color:var(--ink);line-height:1.35;margin-bottom:6px}
 .timer{display:flex;align-items:center;gap:8px;background:var(--soft);color:var(--p);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
 .timer b{font-variant-numeric:tabular-nums;background:var(--p);color:#fff;border-radius:5px;padding:1px 6px}
 .stock{font-size:13px;color:var(--ok);margin-bottom:12px;font-weight:600}
+.oos{grid-column:1/-1;background:#dc2626;color:#fff;border-radius:10px;padding:11px 14px;font-weight:700;font-size:18px;text-align:center;box-shadow:0 2px 8px rgba(220,38,38,.35)}.oos small{display:block;font-size:12.5px;font-weight:500;opacity:.95;margin-top:2px}.oos[hidden]{display:none}
 .lbl{font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink)}
 .opts{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .opt{border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
@@ -201,6 +202,7 @@ html{-webkit-text-size-adjust:100%;overflow-x:hidden}
   <div class="crumb">হোম</div>
   <div id="home"><div class="qo"><b>🎁 ফ্রি গিফট অফার:</b> 2টি কিনলে <b>300-500 টাকার পণ্য ফ্রি</b> · 2টির বেশি কিনলে <b>300-800 টাকার পণ্য ফ্রি</b><br><span class="hl">১০০ টাকা অগ্রিম পেমেন্ট করলে ডেলিভারি চার্জ সম্পূর্ণ ফ্রি!</span> · ডিসকাউন্ট কোডও ব্যবহার করা যাবে<div id="hgs"></div></div><h2 class="hd" style="color:var(--ink)">সব পণ্য</h2><div id="hf"></div><div class="grid" id="hg"></div><div id="hm"></div></div>
   <div class="hero">
+    <div class="oos" id="oos" hidden>⛔ এই পণ্যটির স্টক শেষ<small>দুঃখিত, এই মুহূর্তে অর্ডার করা যাচ্ছে না</small></div>
     <div>
       <div class="main"><span class="tag"></span><span class="ctr" id="ctr">1/4</span><img id="mi" alt=""></div>
       <div class="thumbs" id="th"></div>
@@ -431,7 +433,7 @@ function render(id){
  const bar=document.querySelectorAll('.bar > div:first-child div');bar[0].textContent=x.n;bar[1].textContent=tk(x.p);
  document.querySelector('.box p').innerHTML=x.d;
  document.querySelector('.feat').innerHTML=x.f.map(f=>`<li>${CK}<span>${f[0]?`<b>${f[0]}:</b> `:''}${f[1]}</span></li>`).join('')+(x.wh!==undefined?x.wh:(x.w?`<li class="fh">🎵 কেন কিনবেন ${x.k}?</li>`+x.w.map(t=>`<li>${CK}<span>${t}</span></li>`).join('')+`<li class="fh" style="color:#b8860b">AURA PLUS BD – Smart Design. Smarter Sound.</li>`:''));
- document.title=x.n+' - '+SN;renderReviews();$('mi').alt=x.n;const sk=document.querySelector('.stock');sk.textContent=x.out?'● স্টক শেষ':'● স্টকে আছে — দ্রুত অর্ডার করুন';sk.style.color=x.out?'#dc2626':'';const dsc=x.o>x.p?'':'none';document.querySelector('.tag').style.display=document.querySelector('.save').style.display=document.querySelector('.old').style.display=dsc;
+ document.title=x.n+' - '+SN;renderReviews();$('mi').alt=x.n;const sk=document.querySelector('.stock');$('oos').hidden=!x.out;sk.textContent=x.out?'● স্টক শেষ':'● স্টকে আছে — দ্রুত অর্ডার করুন';sk.style.color=x.out?'#dc2626':'';const dsc=x.o>x.p?'':'none';document.querySelector('.tag').style.display=document.querySelector('.save').style.display=document.querySelector('.old').style.display=dsc;
  imgs=x.gal||mk(x);buildTh();setImg(0);
  $('cols').innerHTML=x.cols.map((c,i)=>`<button class="opt${i?'':' on'}">${c}</button>`).join('');
  $('cols').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{$('cols').querySelectorAll('.opt').forEach(z=>z.classList.remove('on'));b.classList.add('on');col=b.textContent;waLink()});
