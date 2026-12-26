@@ -84,6 +84,7 @@ summary{font-weight:600;cursor:pointer;color:var(--ink)}details p{margin-top:6px
 .cb{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1;justify-content:space-between}
 .ct{font-size:13px;font-weight:600;color:var(--ink)}.cp{font-size:15px;font-weight:700;color:var(--p)}.cp s{font-size:12px;color:var(--mu);font-weight:400}
 .sm{border:1px solid var(--p);color:var(--p);background:none;border-radius:6px;padding:6px;font-size:12px;font-weight:600;cursor:pointer}
+.stk{font-size:12px;color:var(--mu);margin:3px 0 6px}.stk.low{color:#d97706;font-weight:600}
 .cbtn{display:flex;flex-direction:column;gap:6px}.cbtn .sm{width:100%;font-family:inherit}.sm.ca{background:var(--p);color:#fff}.sm:disabled{opacity:.55;cursor:not-allowed}
 footer{background:var(--card);margin-top:22px;padding:22px 14px;border-top:1px solid var(--bd);font-size:13px;color:var(--mu);text-align:center}
 .bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;z-index:55;box-shadow:0 -2px 10px rgba(0,0,0,.08)}
@@ -433,7 +434,7 @@ function render(id){
  const bar=document.querySelectorAll('.bar > div:first-child div');bar[0].textContent=x.n;bar[1].textContent=tk(x.p);
  document.querySelector('.box p').innerHTML=x.d;
  document.querySelector('.feat').innerHTML=x.f.map(f=>`<li>${CK}<span>${f[0]?`<b>${f[0]}:</b> `:''}${f[1]}</span></li>`).join('')+(x.wh!==undefined?x.wh:(x.w?`<li class="fh">🎵 কেন কিনবেন ${x.k}?</li>`+x.w.map(t=>`<li>${CK}<span>${t}</span></li>`).join('')+`<li class="fh" style="color:#b8860b">AURA PLUS BD – Smart Design. Smarter Sound.</li>`:''));
- document.title=x.n+' - '+SN;renderReviews();$('mi').alt=x.n;const sk=document.querySelector('.stock');$('oos').hidden=!x.out;sk.textContent=x.out?'● স্টক শেষ':'● স্টকে আছে — দ্রুত অর্ডার করুন';sk.style.color=x.out?'#dc2626':'';const dsc=x.o>x.p?'':'none';document.querySelector('.tag').style.display=document.querySelector('.save').style.display=document.querySelector('.old').style.display=dsc;
+ document.title=x.n+' - '+SN;renderReviews();$('mi').alt=x.n;const sk=document.querySelector('.stock');$('oos').hidden=!x.out;sk.textContent=x.out?'● স্টক শেষ':(x.sc!=null?'● স্টকে আছে — মোট '+bn(x.sc)+'টি বাকি':'● স্টকে আছে — দ্রুত অর্ডার করুন');sk.style.color=x.out?'#dc2626':(x.sc!=null&&x.sc<=5?'#d97706':'');const dsc=x.o>x.p?'':'none';document.querySelector('.tag').style.display=document.querySelector('.save').style.display=document.querySelector('.old').style.display=dsc;
  imgs=x.gal||mk(x);buildTh();setImg(0);
  $('cols').innerHTML=x.cols.map((c,i)=>`<button class="opt${i?'':' on'}">${c}</button>`).join('');
  $('cols').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{$('cols').querySelectorAll('.opt').forEach(z=>z.classList.remove('on'));b.classList.add('on');col=b.textContent;waLink()});
@@ -505,7 +506,7 @@ function parseProducts(t){
     const cols=g('colors').split(/[|,]/).map(x=>clean(x)).filter(Boolean),pc=PAL[n++%PAL.length];
     const f=g('features').split(/[|\n]/).map(x=>x.trim().replace(/^[*•\-⭐✔✅]+\s*/,'').replace(/^\d+\.\s*/,'')).filter(Boolean).map(x=>{const k=x.indexOf(':');return k>0&&k<=40?[esc(x.slice(0,k).trim()),esc(x.slice(k+1).trim())]:['',esc(x)]});
     out[id]={fr:(()=>{const v=g('free')||g('ফ্রি');return /[3৩]|\+/.test(v)?3:/[2২]/.test(v)?2:0})(),rv:parseRV(rvIdx<0?'':(r[rvIdx]||'')),cat:clean(g('category')||g('catagory')||g('ক্যাটাগরি')),n:name,k:name,tg:clean(g('tag')||g('tags')||g('ট্যাগ')||g('keywords')),t:clean(g('title'))||name,p,o,c:pc,cols:cols.length?cols:['স্ট্যান্ডার্ড'],l:[name.slice(0,16),'','',''],im:imgs.length?imgs:undefined,gal:gal.some(t=>t.startsWith('yt:'))?gal:undefined,
-      so:isNaN(sn)?1e9:sn,ri:Object.keys(out).length,d:g('description').split(/[|\n]/).map(x=>x.trim()).filter(Boolean).map(esc).join('<br>'),f,wh:whHTML(g('why')),out:/^(no|না|0|false|out|out of stock|stock out|stockout|sold out|soldout|শেষ|নেই|স্টক আউট|স্টক শেষ)$/i.test(nEn(g('stock')).trim())};
+      so:isNaN(sn)?1e9:sn,ri:Object.keys(out).length,d:g('description').split(/[|\n]/).map(x=>x.trim()).filter(Boolean).map(esc).join('<br>'),f,wh:whHTML(g('why')),sc:/^\d+$/.test(nEn(g('stock')).trim())?parseInt(nEn(g('stock')).trim(),10):null,out:/^(no|না|0|false|out|out of stock|stock out|stockout|sold out|soldout|শেষ|নেই|স্টক আউট|স্টক শেষ)$/i.test(nEn(g('stock')).trim())};
   });
   const res={};Object.keys(out).sort((x,y)=>out[x].so-out[y].so||out[x].ri-out[y].ri).forEach(k=>res[k]=out[k]);
   return res}
@@ -565,7 +566,7 @@ function renderHome(){
   if($('prs2'))$('prs2').onclick=()=>$('prs').click();
   const g=$('hg');g.innerHTML='';
   list.slice(0,HQ.n).forEach(k=>{const x=PR[k],d=document.createElement('div');d.className='card';d.style.cursor='pointer';
-    d.innerHTML=`<img loading="lazy" decoding="async" alt="${x.n}" src="${mk(x)[0]}"><div class="cb"><div><div class="ct">${x.n}</div><div class="cp">${tk(x.p)}${x.o>x.p?` <s>${tk(x.o)}</s>`:''}</div></div><div class="cbtn"><button type="button" class="sm cd">বিস্তারিত দেখুন</button><button type="button" class="sm ca"${x.out?' disabled':''}>${x.out?'স্টক শেষ':'কার্টে যোগ করুন'}</button></div></div>`;
+    d.innerHTML=`<img loading="lazy" decoding="async" alt="${x.n}" src="${mk(x)[0]}"><div class="cb"><div><div class="ct">${x.n}</div><div class="cp">${tk(x.p)}${x.o>x.p?` <s>${tk(x.o)}</s>`:''}</div>${x.sc!=null&&!x.out?`<div class="stk${x.sc<=5?' low':''}">স্টকে ${bn(x.sc)}টি</div>`:''}</div><div class="cbtn"><button type="button" class="sm cd">বিস্তারিত দেখুন</button><button type="button" class="sm ca"${x.out?' disabled':''}>${x.out?'স্টক শেষ':'কার্টে যোগ করুন'}</button></div></div>`;
     d.onclick=()=>{location.hash=k};d.querySelector('.ca').onclick=e=>{e.stopPropagation();cardAdd(k)};d.querySelector('.cd').onclick=e=>{e.stopPropagation();location.hash=k};g.append(d)});
   $('hm').innerHTML=list.length>HQ.n?`<button class="btn b2" id="ml" style="margin:14px auto 0;padding:12px 26px">আরও দেখুন (${list.length-HQ.n}টি বাকি)</button>`:(list.length?'':'<p class="mu" style="text-align:center;margin-top:14px">'+(SHEET_URL?'কোনো পণ্য পাওয়া যায়নি।':'গুগল শিট কানেক্ট করলে এখানে পণ্য দেখা যাবে।')+'</p>');
   if($('ml'))$('ml').onclick=()=>{HQ.n+=20;renderHome()};
