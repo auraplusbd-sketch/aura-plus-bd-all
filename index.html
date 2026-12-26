@@ -503,7 +503,7 @@ function parseProducts(t){
     const cols=g('colors').split(/[|,]/).map(x=>clean(x)).filter(Boolean),pc=PAL[n++%PAL.length];
     const f=g('features').split(/[|\n]/).map(x=>x.trim().replace(/^[*•\-⭐✔✅]+\s*/,'').replace(/^\d+\.\s*/,'')).filter(Boolean).map(x=>{const k=x.indexOf(':');return k>0&&k<=40?[esc(x.slice(0,k).trim()),esc(x.slice(k+1).trim())]:['',esc(x)]});
     out[id]={fr:(()=>{const v=g('free')||g('ফ্রি');return /[3৩]|\+/.test(v)?3:/[2২]/.test(v)?2:0})(),rv:parseRV(rvIdx<0?'':(r[rvIdx]||'')),cat:clean(g('category')||g('catagory')||g('ক্যাটাগরি')),n:name,k:name,tg:clean(g('tag')||g('tags')||g('ট্যাগ')||g('keywords')),t:clean(g('title'))||name,p,o,c:pc,cols:cols.length?cols:['স্ট্যান্ডার্ড'],l:[name.slice(0,16),'','',''],im:imgs.length?imgs:undefined,gal:gal.some(t=>t.startsWith('yt:'))?gal:undefined,
-      so:isNaN(sn)?1e9:sn,ri:Object.keys(out).length,d:g('description').split(/[|\n]/).map(x=>x.trim()).filter(Boolean).map(esc).join('<br>'),f,wh:whHTML(g('why')),out:/^(no|না|0|false)$/i.test(g('stock'))};
+      so:isNaN(sn)?1e9:sn,ri:Object.keys(out).length,d:g('description').split(/[|\n]/).map(x=>x.trim()).filter(Boolean).map(esc).join('<br>'),f,wh:whHTML(g('why')),out:/^(no|না|0|false|out|out of stock|stock out|stockout|sold out|soldout|শেষ|নেই|স্টক আউট|স্টক শেষ)$/i.test(nEn(g('stock')).trim())};
   });
   const res={};Object.keys(out).sort((x,y)=>out[x].so-out[y].so||out[x].ri-out[y].ri).forEach(k=>res[k]=out[k]);
   return res}
@@ -524,7 +524,7 @@ async function boot(){
     const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);
     const r=await fetch(SHEET_URL,{cache:'no-store',signal:ac.signal});clearTimeout(tm);
     if(!r.ok)throw 0;const p=parseProducts(await r.text());
-    if(Object.keys(p).length){const ch=JSON.stringify(p)!==JSON.stringify(PR)||!have;PR=p;try{localStorage.setItem('aura_pr',JSON.stringify(p))}catch(e){}if(ch)render(rid())}
+    if(Object.keys(p).length){const ch=JSON.stringify(p)!==JSON.stringify(PR)||!have;PR=p;if(gift&&(!PR[gift]||PR[gift].out))setGift(null);try{localStorage.setItem('aura_pr',JSON.stringify(p))}catch(e){}if(ch)render(rid())}
     else if(!have)loadFail();
   }catch(e){if(!have)loadFail()}
 }
