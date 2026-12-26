@@ -3,7 +3,7 @@
 const SITE = 'AURA PLUS BD';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nEn = x => String(x).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
-const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const bn = n => String(n); // site shows English digits
 const tk = n => bn(Number(n).toLocaleString('en-US')) + ' টাকা';
 const num = x => parseFloat(nEn(x).replace(/[^\d.]/g, '')) || 0;
 const clean = x => String(x).replace(/[<>"`]/g, '').trim();
@@ -44,6 +44,7 @@ function findProduct(csv, id, origin) {
       img: imgs[0] || '', desc: lines(g('description'), /[|\n]/),
       cols: lines(g('colors'), /[|,]/).map(clean).filter(Boolean),
       feats: lines(g('features'), /[|\n]/).map(x => x.replace(/^[*•\-⭐✔✅]+\s*/, '').replace(/^\d+\.\s*/, '')).filter(Boolean),
+      sc: /^\d+$/.test(nEn(g('stock')).trim()) ? parseInt(nEn(g('stock')).trim(), 10) : null,
       out: /^(no|না|0|false|out|out of stock|stock out|stockout|sold out|soldout|শেষ|নেই|স্টক আউট|স্টক শেষ)$/i.test(nEn(g('stock')).trim()),
     };
   }
@@ -119,7 +120,7 @@ module.exports = async (req, res) => {
     .replace(/<p><\/p>(\s*)<ul class="feat"><\/ul>/, () =>
       `<p>${x.desc.map(esc).join('<br>')}</p>$1<ul class="feat">${x.feats.map(f => `<li><svg class="i"><use href="#ck"/></svg><span>${esc(f)}</span></li>`).join('')}</ul>`.replace('$1', '\n    '))
     .replace('<div class="oos" id="oos" hidden>', x.out ? '<div class="oos" id="oos">' : '<div class="oos" id="oos" hidden>')
-    .replace('● স্টকে আছে — দ্রুত অর্ডার করুন', x.out ? '● স্টক শেষ' : '● স্টকে আছে — দ্রুত অর্ডার করুন');
+    .replace('● স্টকে আছে — দ্রুত অর্ডার করুন', x.out ? '● স্টক শেষ' : (x.sc != null ? '● স্টকে আছে — মোট ' + bn(x.sc) + 'টি বাকি' : '● স্টকে আছে — দ্রুত অর্ডার করুন'));
 
   res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
   res.status(200).send(html);
