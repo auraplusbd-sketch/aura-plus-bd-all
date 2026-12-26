@@ -44,7 +44,7 @@ function findProduct(csv, id, origin) {
       img: imgs[0] || '', desc: lines(g('description'), /[|\n]/),
       cols: lines(g('colors'), /[|,]/).map(clean).filter(Boolean),
       feats: lines(g('features'), /[|\n]/).map(x => x.replace(/^[*•\-⭐✔✅]+\s*/, '').replace(/^\d+\.\s*/, '')).filter(Boolean),
-      out: /^(no|না|0|false)$/i.test(g('stock')),
+      out: /^(no|না|0|false|out|out of stock|stock out|stockout|sold out|soldout|শেষ|নেই|স্টক আউট|স্টক শেষ)$/i.test(nEn(g('stock')).trim()),
     };
   }
   return null;
