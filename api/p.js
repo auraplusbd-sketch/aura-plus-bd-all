@@ -119,8 +119,8 @@ module.exports = async (req, res) => {
       `<div class="opts" id="cols">${(x.cols.length ? x.cols : ['স্ট্যান্ডার্ড']).map((c, i) => `<button class="opt${i ? '' : ' on'}">${esc(c)}</button>`).join('')}</div>`)
     .replace(/<p><\/p>(\s*)<ul class="feat"><\/ul>/, () =>
       `<p>${x.desc.map(esc).join('<br>')}</p>$1<ul class="feat">${x.feats.map(f => `<li><svg class="i"><use href="#ck"/></svg><span>${esc(f)}</span></li>`).join('')}</ul>`.replace('$1', '\n    '))
-    .replace('<div class="oos" id="oos" hidden>', x.out ? '<div class="oos" id="oos">' : '<div class="oos" id="oos" hidden>')
-    .replace('● স্টকে আছে — দ্রুত অর্ডার করুন', x.out ? '● স্টক শেষ' : (x.sc != null ? '● স্টকে আছে — মোট ' + bn(x.sc) + 'টি বাকি' : '● স্টকে আছে — দ্রুত অর্ডার করুন'));
+    .replace('<div class="oos" id="oos" hidden></div>', x.out ? '<div class="oos" id="oos">⛔ এই পণ্যটির স্টক শেষ<small>দুঃখিত, এই মুহূর্তে অর্ডার করা যাচ্ছে না</small></div>' : '<div class="oos" id="oos" hidden></div>')
+    .replace('<div class="stock"></div>', `<div class="stock">${x.out ? '● স্টক শেষ' : (x.sc != null ? '● স্টকে আছে — মোট ' + bn(x.sc) + 'টি বাকি' : '● স্টকে আছে — দ্রুত অর্ডার করুন')}</div>`);
 
   res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
   res.status(200).send(html);
